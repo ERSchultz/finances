@@ -1,0 +1,16 @@
+name,parent,kind,budget_group,monthly_target,always_review
+Food,,spending,Food,400.00,
+Social,,spending,Social,200.00,yes
+Misc,,spending,Misc,500.00,
+Transportation,,spending,Misc,,
+Fixed,,spending,Fixed,2000.00,
+Rent,Fixed,spending,Fixed,,
+Utilities,Fixed,spending,Fixed,,
+Car Payment,Fixed,spending,Fixed,,
+Car Insurance,Fixed,spending,Fixed,,
+Subscriptions,Fixed,spending,Fixed,,
+Income,,income,Income,5000.00,
+Transfer,,excluded,,,
+Card Payment,,excluded,,,
+Work Expense,,excluded,,,
+Healthcare,Misc,spending,Misc,,

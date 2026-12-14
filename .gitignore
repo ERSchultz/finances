@@ -1,0 +1,50 @@
+# Code, generic config, docs and synthetic examples only. No personal financial data.
+
+# Tax documents: never tracked
+Taxes/
+
+# Excel workbooks, including Excel lock files
+*.xlsx
+*.xlsm
+*.xls
+~$*
+!examples/*.xlsx
+
+# Databases and backups (live DB lives in %LOCALAPPDATA%\Finances)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite*
+*.gz
+*.zip
+backups/
+
+# Raw SimpleFIN responses and generated exports
+raw/
+exports/
+*.csv
+!rules.example/*.csv
+!examples/*.csv
+!tests/fixtures/*.csv
+
+# Credentials
+*access_url*
+.env
+*.key
+
+# Beads tracker (Dolt-backed, stealth mode)
+.beads/
+*.gate.lock*
+
+# Your own rules (copy rules.example/ to rules/ and edit), private agent notes, personal workflow files
+rules/
+CLAUDE.local.md
+finance-system-handoff.md
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

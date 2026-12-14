@@ -1,0 +1,31 @@
+Spending for 2026-11 (change vs 2026-10)
+
+Food                   594.36     -208.43  of 400.00  (over by 194.36)
+Social                 183.15      -21.81  of 200.00  (under by 16.85)
+Misc                   353.98     -136.60  of 500.00  (under by 146.02)
+  Misc                 146.57     -170.58
+  Transportation       207.41      +33.98
+Fixed                1,653.87       +0.00  of 2,000.00  (under by 346.13)
+  Rent               1,450.00       +0.00
+  Utilities             61.40       +0.00
+  Car Insurance        112.00       +0.00
+  Subscriptions         30.47       +0.00
+-----------------------------------------
+Total spending       2,785.36     -366.84
+
+Income               4,960.00       +0.00
+Left over            2,174.64
+
+Not counted: 2 uncategorized transactions, 138.75. Run: review
+
+Top merchants
+  JANE LANDLORD                    1,450.00
+  SAFEWAY                            209.61
+  TRADER JOE'S                       116.21
+  STATE FARM INSURANCE               112.00
+  AMAZON MKTPLACE                    100.26
+  TARGET                              95.11
+  EXXON                               92.03
+  RIVER CITY BREWING                  89.21
+  WHOLE FOODS MKT                     69.80
+  CITY ELECTRIC UTIL                  61.40

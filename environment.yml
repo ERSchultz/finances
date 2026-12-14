@@ -1,0 +1,6 @@
+name: finances
+dependencies:
+  - python=3.12
+  - requests
+  - pytest
+  - openpyxl

@@ -1,0 +1,28 @@
+pattern,category,review,direction
+EXAMPLE CORP PAYROLL,Income,,in
+Monthly Interest Paid,Income,,in
+JANE LANDLORD,Rent,,any
+CITY ELECTRIC,Utilities,,any
+STATE FARM,Car Insurance,,any
+SAFEWAY,Food,,any
+TRADER JOE,Food,,any
+WHOLE FOODS,Food,,any
+CHIPOTLE,Food,yes,any
+MCDONALD,Food,yes,any
+\bTARGET\b,Food,yes,any
+BREWING,Social,yes,any
+\bPUB\b,Social,yes,any
+TOTAL WINE,Social,yes,any
+CINEMA,Social,yes,any
+EXXON,Transportation,,any
+SHELL OIL,Transportation,,any
+\bBP\b,Transportation,,any
+PARKING,Transportation,,any
+\bLYFT\b,Transportation,yes,any
+NETFLIX,Subscriptions,,any
+SPOTIFY,Subscriptions,,any
+APPLE\.COM,Subscriptions,,any
+\bEBAY\b,Misc,,any
+AMAZON,Misc,,any
+HOME DEPOT,Misc,,any
+USPS,Misc,,any

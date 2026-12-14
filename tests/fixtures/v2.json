@@ -1,0 +1,20 @@
+{
+  "errlist": [
+    {"code": "con.auth", "msg": "Please re-authenticate at Example Bank", "conn_id": "CON-1"}
+  ],
+  "connections": [
+    {"conn_id": "CON-1", "name": "Example Bank", "org_id": "ORG-1",
+     "org_url": "https://bank.example", "sfin_url": "https://bridge.example/simplefin"}
+  ],
+  "accounts": [
+    {"id": "ACT-1", "name": "Checking", "conn_id": "CON-1", "currency": "USD",
+     "balance": "100.23", "available-balance": "75.23", "balance-date": 1760000000,
+     "transactions": [
+       {"id": "TRN-1", "posted": 1759900000, "transacted_at": 1759800000,
+        "amount": "-33.29", "description": "SAFEWAY", "extra": {"category": "food"}},
+       {"id": "TRN-2", "posted": 1759900001, "amount": "1000.00", "description": "PAYROLL"}
+     ]},
+    {"id": "ACT-2", "name": "Card", "conn_id": "CON-1", "currency": "USD",
+     "balance": "-12.00", "balance-date": 1760000000}
+  ]
+}

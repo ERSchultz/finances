@@ -1,0 +1,5 @@
+pattern,account_kinds,direction,category,note
+PAYMENT THANK|AUTOMATIC PAYMENT|AUTOPAY,credit,in,Card Payment,Payment arriving on a card
+CRCARDPMT|CHASE CREDIT CRD|CITI AUTOPAY,checking,out,Card Payment,Payment leaving checking
+Funds Transfer,checking|savings,any,Transfer,Between your own accounts
+EXAMPLE CORP EXPENSE REIMB,checking,in,Work Expense,Employer pays back work expenses (payroll reads EXAMPLE CORP PAYROLL)

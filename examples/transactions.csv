@@ -1,0 +1,206 @@
+﻿date,month,amount,account,description,category,parent,group,kind,counts_as_spending,id
+2026-11-30,2026-11,-1.87,Rainy Day Savings,Monthly Interest Paid,Uncategorized,,,,0,ACT-SAV/DEMO-0196
+2026-11-28,2026-11,-2480.00,Everyday Checking,ACH Deposit EXAMPLE CORP PAYROLL,Income,,Income,income,1,ACT-CHK/DEMO-0195
+2026-11-27,2026-11,34.36,Rewards Visa,SHELL OIL 5566,Transportation,,Misc,spending,1,ACT-CC/DEMO-0169
+2026-11-26,2026-11,15.69,Rewards Visa,MCDONALD'S F1234,Food,,Food,spending,1,ACT-CC/DEMO-0163
+2026-11-25,2026-11,57.69,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0151
+2026-11-25,2026-11,29.24,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0154
+2026-11-25,2026-11,9.92,Rewards Visa,DOWNTOWN PARKING,Transportation,,Misc,spending,1,ACT-CC/DEMO-0171
+2026-11-22,2026-11,28.79,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0152
+2026-11-22,2026-11,12.27,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0161
+2026-11-21,2026-11,7.22,Rewards Visa,USPS PO 123456,Misc,,Misc,spending,1,ACT-CC/DEMO-0185
+2026-11-20,2026-11,1131.00,Everyday Checking,ACH Withdrawal CHASE CREDIT CRD EPAY,Card Payment,,,excluded,1,ACT-CHK/DEMO-0197
+2026-11-20,2026-11,16.89,Rewards Visa,THE LOCAL PUB,Social,,Social,spending,1,ACT-CC/DEMO-0178
+2026-11-20,2026-11,39.09,Rewards Visa,HOME DEPOT 1002,Misc,,Misc,spending,1,ACT-CC/DEMO-0184
+2026-11-20,2026-11,12.87,Rewards Visa,CORNER BAKERY CAFE,Food,,Food,spending,1,ACT-CC/DEMO-0187
+2026-11-20,2026-11,-1131.00,Rewards Visa,Payment Thank You-Mobile,Card Payment,,,excluded,1,ACT-CC/DEMO-0198
+2026-11-19,2026-11,16.76,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0160
+2026-11-19,2026-11,31.89,Rewards Visa,LYFT *RIDE,Transportation,,Misc,spending,1,ACT-CC/DEMO-0172
+2026-11-19,2026-11,39.43,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0176
+2026-11-19,2026-11,18.75,Rewards Visa,SQ *FARMERS MARKET,Uncategorized,,,,1,ACT-CC/DEMO-0205
+2026-11-18,2026-11,44.89,Rewards Visa,TOTAL WINE & MORE,Social,,Social,spending,1,ACT-CC/DEMO-0179
+2026-11-18,2026-11,15.15,Rewards Visa,CINEMA 12,Social,,Social,spending,1,ACT-CC/DEMO-0180
+2026-11-17,2026-11,57.67,Rewards Visa,TARGET 00012345,Food,,Food,spending,1,ACT-CC/DEMO-0165
+2026-11-17,2026-11,24.22,Rewards Visa,LYFT *RIDE,Transportation,,Misc,spending,1,ACT-CC/DEMO-0173
+2026-11-14,2026-11,-2480.00,Everyday Checking,ACH Deposit EXAMPLE CORP PAYROLL,Income,,Income,income,1,ACT-CHK/DEMO-0194
+2026-11-14,2026-11,37.44,Rewards Visa,TARGET 00012345,Food,,Food,spending,1,ACT-CC/DEMO-0166
+2026-11-14,2026-11,39.47,Rewards Visa,EXXON 4455,Transportation,,Misc,spending,1,ACT-CC/DEMO-0168
+2026-11-12,2026-11,200.00,Everyday Checking,Online banking Transfer Funds Transfer to savings,Transfer,,,excluded,1,ACT-CHK/DEMO-0199
+2026-11-12,2026-11,-200.00,Rainy Day Savings,Online banking Deposit Funds Transfer from checking,Transfer,,,excluded,0,ACT-SAV/DEMO-0200
+2026-11-12,2026-11,17.01,Rewards Visa,THE LOCAL PUB,Social,,Social,spending,1,ACT-CC/DEMO-0177
+2026-11-11,2026-11,14.99,Rewards Visa,DOWNTOWN PARKING,Transportation,,Misc,spending,1,ACT-CC/DEMO-0170
+2026-11-11,2026-11,23.73,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0174
+2026-11-10,2026-11,33.98,Rewards Visa,WHOLE FOODS MKT,Food,,Food,spending,1,ACT-CC/DEMO-0158
+2026-11-09,2026-11,64.67,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0183
+2026-11-08,2026-11,112.00,Everyday Checking,STATE FARM INSURANCE,Car Insurance,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0190
+2026-11-08,2026-11,32.43,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0156
+2026-11-07,2026-11,14.49,Rewards Visa,MCDONALD'S F1234,Food,,Food,spending,1,ACT-CC/DEMO-0164
+2026-11-07,2026-11,52.56,Rewards Visa,EXXON 4455,Transportation,,Misc,spending,1,ACT-CC/DEMO-0167
+2026-11-07,2026-11,18.25,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0181
+2026-11-06,2026-11,61.40,Everyday Checking,CITY ELECTRIC UTIL PMT,Utilities,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0189
+2026-11-06,2026-11,46.81,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0157
+2026-11-05,2026-11,93.89,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0153
+2026-11-05,2026-11,36.97,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0155
+2026-11-05,2026-11,120.00,Rewards Visa,RIVERSIDE DENTAL,Uncategorized,,,,1,ACT-CC/DEMO-0204
+2026-11-04,2026-11,35.82,Rewards Visa,WHOLE FOODS MKT,Food,,Food,spending,1,ACT-CC/DEMO-0159
+2026-11-04,2026-11,17.34,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0182
+2026-11-04,2026-11,7.56,Rewards Visa,CORNER BAKERY CAFE,Food,,Food,spending,1,ACT-CC/DEMO-0186
+2026-11-03,2026-11,26.05,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0175
+2026-11-03,2026-11,15.49,Rewards Visa,NETFLIX.COM,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0191
+2026-11-03,2026-11,11.99,Rewards Visa,SPOTIFY USA,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0192
+2026-11-03,2026-11,2.99,Rewards Visa,APPLE.COM/BILL,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0193
+2026-11-02,2026-11,23.99,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0162
+2026-11-01,2026-11,1450.00,Everyday Checking,JANE LANDLORD,Rent,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0188
+2026-10-30,2026-10,-1.87,Rainy Day Savings,Monthly Interest Paid,Uncategorized,,,,0,ACT-SAV/DEMO-0146
+2026-10-28,2026-10,-2480.00,Everyday Checking,ACH Deposit EXAMPLE CORP PAYROLL,Income,,Income,income,1,ACT-CHK/DEMO-0145
+2026-10-27,2026-10,63.94,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0106
+2026-10-27,2026-10,68.42,Rewards Visa,HOME DEPOT 1002,Misc,,Misc,spending,1,ACT-CC/DEMO-0134
+2026-10-26,2026-10,62.76,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0102
+2026-10-24,2026-10,48.88,Rewards Visa,EXXON 4455,Transportation,,Misc,spending,1,ACT-CC/DEMO-0117
+2026-10-23,2026-10,37.58,Rewards Visa,SHELL OIL 5566,Transportation,,Misc,spending,1,ACT-CC/DEMO-0119
+2026-10-22,2026-10,20.63,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0126
+2026-10-22,2026-10,86.00,Rewards Visa,CITY BIKE CO,Misc,,Misc,spending,1,ACT-CC/DEMO-0203
+2026-10-20,2026-10,1412.00,Everyday Checking,ACH Withdrawal CHASE CREDIT CRD EPAY,Card Payment,,,excluded,1,ACT-CHK/DEMO-0147
+2026-10-20,2026-10,25.84,Rewards Visa,WHOLE FOODS MKT,Food,,Food,spending,1,ACT-CC/DEMO-0108
+2026-10-20,2026-10,68.42,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0132
+2026-10-20,2026-10,-1412.00,Rewards Visa,Payment Thank You-Mobile,Card Payment,,,excluded,1,ACT-CC/DEMO-0148
+2026-10-19,2026-10,23.71,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0111
+2026-10-19,2026-10,12.60,Rewards Visa,MCDONALD'S F1234,Food,,Food,spending,1,ACT-CC/DEMO-0113
+2026-10-19,2026-10,116.26,Rewards Visa,TARGET 00012345,Food,,Food,spending,1,ACT-CC/DEMO-0116
+2026-10-18,2026-10,7.65,Rewards Visa,MCDONALD'S F1234,Food,,Food,spending,1,ACT-CC/DEMO-0114
+2026-10-17,2026-10,66.93,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0104
+2026-10-17,2026-10,17.57,Rewards Visa,CINEMA 12,Social,,Social,spending,1,ACT-CC/DEMO-0130
+2026-10-16,2026-10,13.10,Rewards Visa,DOWNTOWN PARKING,Transportation,,Misc,spending,1,ACT-CC/DEMO-0120
+2026-10-16,2026-10,16.59,Rewards Visa,DOWNTOWN PARKING,Transportation,,Misc,spending,1,ACT-CC/DEMO-0121
+2026-10-15,2026-10,106.61,Rewards Visa,TARGET 00012345,Food,,Food,spending,1,ACT-CC/DEMO-0115
+2026-10-15,2026-10,8.36,Rewards Visa,CORNER BAKERY CAFE,Food,,Food,spending,1,ACT-CC/DEMO-0136
+2026-10-15,2026-10,11.96,Rewards Visa,CORNER BAKERY CAFE,Food,,Food,spending,1,ACT-CC/DEMO-0137
+2026-10-14,2026-10,-2480.00,Everyday Checking,ACH Deposit EXAMPLE CORP PAYROLL,Income,,Income,income,1,ACT-CHK/DEMO-0144
+2026-10-13,2026-10,20.97,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0105
+2026-10-12,2026-10,200.00,Everyday Checking,Online banking Transfer Funds Transfer to savings,Transfer,,,excluded,1,ACT-CHK/DEMO-0149
+2026-10-12,2026-10,-200.00,Rainy Day Savings,Online banking Deposit Funds Transfer from checking,Transfer,,,excluded,0,ACT-SAV/DEMO-0150
+2026-10-12,2026-10,44.88,Rewards Visa,THE LOCAL PUB,Social,,Social,spending,1,ACT-CC/DEMO-0128
+2026-10-11,2026-10,35.03,Rewards Visa,EXXON 4455,Transportation,,Misc,spending,1,ACT-CC/DEMO-0118
+2026-10-09,2026-10,11.78,Rewards Visa,LYFT *RIDE,Transportation,,Misc,spending,1,ACT-CC/DEMO-0122
+2026-10-09,2026-10,39.77,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0124
+2026-10-09,2026-10,25.40,Rewards Visa,TOTAL WINE & MORE,Social,,Social,spending,1,ACT-CC/DEMO-0129
+2026-10-09,2026-10,56.94,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0133
+2026-10-09,2026-10,34.50,Rewards Visa,LITTLE THAI KITCHEN,Uncategorized,,,,1,ACT-CC/DEMO-0202
+2026-10-08,2026-10,112.00,Everyday Checking,STATE FARM INSURANCE,Car Insurance,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0140
+2026-10-07,2026-10,51.17,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0101
+2026-10-06,2026-10,61.40,Everyday Checking,CITY ELECTRIC UTIL PMT,Utilities,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0139
+2026-10-06,2026-10,20.96,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0112
+2026-10-06,2026-10,28.71,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0131
+2026-10-05,2026-10,8.66,Rewards Visa,USPS PO 123456,Misc,,Misc,spending,1,ACT-CC/DEMO-0135
+2026-10-04,2026-10,57.61,Rewards Visa,WHOLE FOODS MKT,Food,,Food,spending,1,ACT-CC/DEMO-0109
+2026-10-04,2026-10,20.51,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0110
+2026-10-04,2026-10,16.94,Rewards Visa,THE LOCAL PUB,Social,,Social,spending,1,ACT-CC/DEMO-0127
+2026-10-03,2026-10,35.38,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0107
+2026-10-03,2026-10,15.49,Rewards Visa,NETFLIX.COM,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0141
+2026-10-03,2026-10,11.99,Rewards Visa,SPOTIFY USA,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0142
+2026-10-03,2026-10,2.99,Rewards Visa,APPLE.COM/BILL,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0143
+2026-10-02,2026-10,89.57,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0103
+2026-10-02,2026-10,10.47,Rewards Visa,LYFT *RIDE,Transportation,,Misc,spending,1,ACT-CC/DEMO-0123
+2026-10-02,2026-10,39.77,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0125
+2026-10-01,2026-10,1450.00,Everyday Checking,JANE LANDLORD,Rent,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0138
+2026-09-30,2026-09,-1.87,Rainy Day Savings,Monthly Interest Paid,Uncategorized,,,,0,ACT-SAV/DEMO-0096
+2026-09-28,2026-09,-2480.00,Everyday Checking,ACH Deposit EXAMPLE CORP PAYROLL,Income,,Income,income,1,ACT-CHK/DEMO-0095
+2026-09-27,2026-09,61.09,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0056
+2026-09-26,2026-09,72.92,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0054
+2026-09-26,2026-09,39.78,Rewards Visa,THE LOCAL PUB,Social,,Social,spending,1,ACT-CC/DEMO-0078
+2026-09-26,2026-09,87.81,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0083
+2026-09-25,2026-09,7.40,Rewards Visa,MCDONALD'S F1234,Food,,Food,spending,1,ACT-CC/DEMO-0063
+2026-09-25,2026-09,47.39,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0081
+2026-09-22,2026-09,51.56,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0052
+2026-09-22,2026-09,16.14,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0061
+2026-09-20,2026-09,1489.00,Everyday Checking,ACH Withdrawal CHASE CREDIT CRD EPAY,Card Payment,,,excluded,1,ACT-CHK/DEMO-0097
+2026-09-20,2026-09,17.98,Rewards Visa,WHOLE FOODS MKT,Food,,Food,spending,1,ACT-CC/DEMO-0058
+2026-09-20,2026-09,-1489.00,Rewards Visa,Payment Thank You-Mobile,Card Payment,,,excluded,1,ACT-CC/DEMO-0098
+2026-09-19,2026-09,37.58,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0074
+2026-09-19,2026-09,37.50,Rewards Visa,THE LOCAL PUB,Social,,Social,spending,1,ACT-CC/DEMO-0077
+2026-09-18,2026-09,18.78,Rewards Visa,CORNER BAKERY CAFE,Food,,Food,spending,1,ACT-CC/DEMO-0086
+2026-09-17,2026-09,13.76,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0060
+2026-09-17,2026-09,23.18,Rewards Visa,KOWALSKI HARDWARE,Misc,,Misc,spending,1,ACT-CC/DEMO-0201
+2026-09-16,2026-09,42.14,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0051
+2026-09-16,2026-09,17.78,Rewards Visa,LYFT *RIDE,Transportation,,Misc,spending,1,ACT-CC/DEMO-0073
+2026-09-15,2026-09,93.44,Rewards Visa,TARGET 00012345,Food,,Food,spending,1,ACT-CC/DEMO-0065
+2026-09-15,2026-09,15.09,Rewards Visa,DOWNTOWN PARKING,Transportation,,Misc,spending,1,ACT-CC/DEMO-0071
+2026-09-14,2026-09,-2480.00,Everyday Checking,ACH Deposit EXAMPLE CORP PAYROLL,Income,,Income,income,1,ACT-CHK/DEMO-0094
+2026-09-14,2026-09,109.27,Rewards Visa,TARGET 00012345,Food,,Food,spending,1,ACT-CC/DEMO-0066
+2026-09-14,2026-09,22.72,Rewards Visa,LYFT *RIDE,Transportation,,Misc,spending,1,ACT-CC/DEMO-0072
+2026-09-12,2026-09,200.00,Everyday Checking,Online banking Transfer Funds Transfer to savings,Transfer,,,excluded,1,ACT-CHK/DEMO-0099
+2026-09-12,2026-09,-200.00,Rainy Day Savings,Online banking Deposit Funds Transfer from checking,Transfer,,,excluded,0,ACT-SAV/DEMO-0100
+2026-09-12,2026-09,54.44,Rewards Visa,WHOLE FOODS MKT,Food,,Food,spending,1,ACT-CC/DEMO-0059
+2026-09-11,2026-09,12.83,Rewards Visa,USPS PO 123456,Misc,,Misc,spending,1,ACT-CC/DEMO-0085
+2026-09-10,2026-09,35.77,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0057
+2026-09-10,2026-09,16.97,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0062
+2026-09-10,2026-09,11.61,Rewards Visa,MCDONALD'S F1234,Food,,Food,spending,1,ACT-CC/DEMO-0064
+2026-09-10,2026-09,80.32,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0082
+2026-09-09,2026-09,73.17,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0053
+2026-09-09,2026-09,58.80,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0055
+2026-09-08,2026-09,112.00,Everyday Checking,STATE FARM INSURANCE,Car Insurance,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0090
+2026-09-07,2026-09,6.14,Rewards Visa,DOWNTOWN PARKING,Transportation,,Misc,spending,1,ACT-CC/DEMO-0070
+2026-09-07,2026-09,17.87,Rewards Visa,CINEMA 12,Social,,Social,spending,1,ACT-CC/DEMO-0080
+2026-09-06,2026-09,61.40,Everyday Checking,CITY ELECTRIC UTIL PMT,Utilities,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0089
+2026-09-06,2026-09,39.05,Rewards Visa,EXXON 4455,Transportation,,Misc,spending,1,ACT-CC/DEMO-0067
+2026-09-06,2026-09,15.53,Rewards Visa,CORNER BAKERY CAFE,Food,,Food,spending,1,ACT-CC/DEMO-0087
+2026-09-05,2026-09,46.14,Rewards Visa,SHELL OIL 5566,Transportation,,Misc,spending,1,ACT-CC/DEMO-0069
+2026-09-05,2026-09,43.17,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0076
+2026-09-05,2026-09,52.77,Rewards Visa,TOTAL WINE & MORE,Social,,Social,spending,1,ACT-CC/DEMO-0079
+2026-09-05,2026-09,21.76,Rewards Visa,HOME DEPOT 1002,Misc,,Misc,spending,1,ACT-CC/DEMO-0084
+2026-09-04,2026-09,42.74,Rewards Visa,EXXON 4455,Transportation,,Misc,spending,1,ACT-CC/DEMO-0068
+2026-09-03,2026-09,15.49,Rewards Visa,NETFLIX.COM,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0091
+2026-09-03,2026-09,11.99,Rewards Visa,SPOTIFY USA,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0092
+2026-09-03,2026-09,2.99,Rewards Visa,APPLE.COM/BILL,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0093
+2026-09-02,2026-09,49.85,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0075
+2026-09-01,2026-09,1450.00,Everyday Checking,JANE LANDLORD,Rent,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0088
+2026-08-30,2026-08,-1.87,Rainy Day Savings,Monthly Interest Paid,Uncategorized,,,,0,ACT-SAV/DEMO-0046
+2026-08-28,2026-08,-2480.00,Everyday Checking,ACH Deposit EXAMPLE CORP PAYROLL,Income,,Income,income,1,ACT-CHK/DEMO-0045
+2026-08-27,2026-08,12.45,Rewards Visa,DOWNTOWN PARKING,Transportation,,Misc,spending,1,ACT-CC/DEMO-0020
+2026-08-25,2026-08,40.62,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0003
+2026-08-25,2026-08,32.17,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0004
+2026-08-25,2026-08,9.40,Rewards Visa,CORNER BAKERY CAFE,Food,,Food,spending,1,ACT-CC/DEMO-0037
+2026-08-24,2026-08,20.31,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0010
+2026-08-24,2026-08,39.36,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0026
+2026-08-24,2026-08,59.60,Rewards Visa,HOME DEPOT 1002,Misc,,Misc,spending,1,ACT-CC/DEMO-0034
+2026-08-23,2026-08,17.30,Rewards Visa,THE LOCAL PUB,Social,,Social,spending,1,ACT-CC/DEMO-0027
+2026-08-22,2026-08,33.68,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0031
+2026-08-22,2026-08,13.43,Rewards Visa,USPS PO 123456,Misc,,Misc,spending,1,ACT-CC/DEMO-0035
+2026-08-22,2026-08,8.00,Rewards Visa,CORNER BAKERY CAFE,Food,,Food,spending,1,ACT-CC/DEMO-0036
+2026-08-21,2026-08,25.47,Rewards Visa,WHOLE FOODS MKT,Food,,Food,spending,1,ACT-CC/DEMO-0008
+2026-08-21,2026-08,48.69,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0024
+2026-08-20,2026-08,1297.00,Everyday Checking,ACH Withdrawal CHASE CREDIT CRD EPAY,Card Payment,,,excluded,1,ACT-CHK/DEMO-0047
+2026-08-20,2026-08,-1297.00,Rewards Visa,Payment Thank You-Mobile,Card Payment,,,excluded,1,ACT-CC/DEMO-0048
+2026-08-16,2026-08,4.61,Rewards Visa,DOWNTOWN PARKING,Transportation,,Misc,spending,1,ACT-CC/DEMO-0021
+2026-08-14,2026-08,-2480.00,Everyday Checking,ACH Deposit EXAMPLE CORP PAYROLL,Income,,Income,income,1,ACT-CHK/DEMO-0044
+2026-08-14,2026-08,32.56,Rewards Visa,EXXON 4455,Transportation,,Misc,spending,1,ACT-CC/DEMO-0018
+2026-08-14,2026-08,21.33,Rewards Visa,LYFT *RIDE,Transportation,,Misc,spending,1,ACT-CC/DEMO-0022
+2026-08-14,2026-08,29.33,Rewards Visa,CINEMA 12,Social,,Social,spending,1,ACT-CC/DEMO-0030
+2026-08-13,2026-08,30.32,Rewards Visa,SHELL OIL 5566,Transportation,,Misc,spending,1,ACT-CC/DEMO-0019
+2026-08-13,2026-08,50.76,Rewards Visa,RIVER CITY BREWING,Social,,Social,spending,1,ACT-CC/DEMO-0025
+2026-08-12,2026-08,200.00,Everyday Checking,Online banking Transfer Funds Transfer to savings,Transfer,,,excluded,1,ACT-CHK/DEMO-0049
+2026-08-12,2026-08,-200.00,Rainy Day Savings,Online banking Deposit Funds Transfer from checking,Transfer,,,excluded,0,ACT-SAV/DEMO-0050
+2026-08-12,2026-08,88.30,Rewards Visa,TARGET 00012345,Food,,Food,spending,1,ACT-CC/DEMO-0015
+2026-08-12,2026-08,53.93,Rewards Visa,EXXON 4455,Transportation,,Misc,spending,1,ACT-CC/DEMO-0017
+2026-08-11,2026-08,10.81,Rewards Visa,LYFT *RIDE,Transportation,,Misc,spending,1,ACT-CC/DEMO-0023
+2026-08-11,2026-08,22.52,Rewards Visa,THE LOCAL PUB,Social,,Social,spending,1,ACT-CC/DEMO-0028
+2026-08-10,2026-08,16.84,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0012
+2026-08-09,2026-08,76.91,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0002
+2026-08-09,2026-08,18.08,Rewards Visa,CHIPOTLE 2210,Food,,Food,spending,1,ACT-CC/DEMO-0011
+2026-08-09,2026-08,69.29,Rewards Visa,TOTAL WINE & MORE,Social,,Social,spending,1,ACT-CC/DEMO-0029
+2026-08-08,2026-08,112.00,Everyday Checking,STATE FARM INSURANCE,Car Insurance,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0040
+2026-08-08,2026-08,21.49,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0007
+2026-08-08,2026-08,16.19,Rewards Visa,WHOLE FOODS MKT,Food,,Food,spending,1,ACT-CC/DEMO-0009
+2026-08-08,2026-08,44.18,Rewards Visa,TARGET 00012345,Food,,Food,spending,1,ACT-CC/DEMO-0016
+2026-08-08,2026-08,40.87,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0033
+2026-08-07,2026-08,13.59,Rewards Visa,MCDONALD'S F1234,Food,,Food,spending,1,ACT-CC/DEMO-0014
+2026-08-07,2026-08,77.06,Rewards Visa,AMAZON MKTPLACE,Misc,,Misc,spending,1,ACT-CC/DEMO-0032
+2026-08-06,2026-08,61.40,Everyday Checking,CITY ELECTRIC UTIL PMT,Utilities,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0039
+2026-08-04,2026-08,64.61,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0005
+2026-08-03,2026-08,49.52,Rewards Visa,TRADER JOE'S #55,Food,,Food,spending,1,ACT-CC/DEMO-0006
+2026-08-03,2026-08,15.49,Rewards Visa,NETFLIX.COM,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0041
+2026-08-03,2026-08,11.99,Rewards Visa,SPOTIFY USA,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0042
+2026-08-03,2026-08,2.99,Rewards Visa,APPLE.COM/BILL,Subscriptions,Fixed,Fixed,spending,1,ACT-CC/DEMO-0043
+2026-08-02,2026-08,69.76,Rewards Visa,SAFEWAY #1234,Food,,Food,spending,1,ACT-CC/DEMO-0001
+2026-08-02,2026-08,14.09,Rewards Visa,MCDONALD'S F1234,Food,,Food,spending,1,ACT-CC/DEMO-0013
+2026-08-01,2026-08,1450.00,Everyday Checking,JANE LANDLORD,Rent,Fixed,Fixed,spending,1,ACT-CHK/DEMO-0038
