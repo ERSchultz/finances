@@ -20,7 +20,7 @@ def test_workbook_has_three_sheets_and_all_rows():
     seed()
     export.run()
     book = openpyxl.load_workbook(workbook.workbook_file())
-    assert book.sheetnames == ["Month", "By month", "Transactions"]
+    assert book.sheetnames == ["Month", "By month", "Transactions"]  # no balances yet
     rows = list(book["Transactions"].iter_rows(min_row=2, values_only=True))
     assert len(rows) == 3
     shirt = next(r for r in rows if r[4] == "shirt")
@@ -55,3 +55,27 @@ def test_open_workbook_does_not_break_the_refresh(monkeypatch, capsys):
     assert "open in Excel" in capsys.readouterr().out
     assert export.transactions_file().exists()
     assert not list(export.config.EXPORT_DIR.glob("~*"))  # no stray temp file
+
+
+def test_net_worth_sheet_lists_accounts_and_history():
+    seed()
+    con = db.connect()
+    for acct, name, kind, cents in (("c", "Checking", "checking", 100000), ("r", "Roth", "investment", 500000),
+                                    ("v", "Visa", "credit", -20000)):
+        con.execute("INSERT INTO accounts (id, name, org, kind, include) VALUES (?, ?, 'Bank', ?, 0)",
+                    (acct, name, kind))
+        for day, scale in (("2026-12-01", 1), ("2026-12-02", 2)):
+            con.execute("INSERT INTO balance_history (account_id, day, balance_cents) VALUES (?, ?, ?)",
+                        (acct, day, cents * scale))
+    con.commit()
+    con.close()
+    export.run()
+    book = openpyxl.load_workbook(workbook.workbook_file())
+    assert book.sheetnames == ["Month", "By month", "Net worth", "Transactions"]
+    sheet = book["Net worth"]
+    values = [[c.value for c in row] for row in sheet.iter_rows(min_row=1, max_row=30)]
+    flat = [v for row in values for v in row]
+    assert "Roth" in flat and 10000.0 in flat           # latest Roth balance, dollars
+    history = [r for r in values if r[0] in ("2026-12-01", "2026-12-02")]
+    assert [r[-1] for r in history] == [5800.0, 11600.0]   # net worth per day
+    assert len(sheet._charts) == 1

@@ -8,11 +8,12 @@ import os
 from datetime import datetime
 
 from openpyxl import Workbook
+from openpyxl.chart import LineChart, Reference
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from . import categorize, config
+from . import categorize, config, networth
 
 MONEY = '#,##0.00;[Red]-#,##0.00'
 HEAD = PatternFill("solid", fgColor="DDE6F0")
@@ -77,12 +78,15 @@ def _full_months(rows, months) -> list[str]:
     return months
 
 
-def write(rows: list[list], last_sync: int | None = None) -> None:
+def write(rows: list[list], last_sync: int | None = None, balances: tuple | None = None) -> None:
+    """`balances` is (networth.accounts_now(...), networth.history(...)); omit for no Net worth sheet."""
     months = sorted({r[1] for r in rows})
     wb = Workbook()
     used = {r[5] for r in rows}
     _month_sheet(wb.active, rows, months, last_sync, used)
     _matrix_sheet(wb.create_sheet("By month"), _full_months(rows, months), used)
+    if balances and balances[1]:
+        _net_worth_sheet(wb.create_sheet("Net worth"), *balances)
     _transactions_sheet(wb.create_sheet("Transactions"), rows)
     path = workbook_file()
     temp = path.with_name("~" + path.name)
@@ -202,6 +206,50 @@ def _matrix_sheet(ws, months, used):
     for i in range(len(months)):
         ws.column_dimensions[ws.cell(row=3, column=2 + i).column_letter].width = 13
     ws.freeze_panes = "B4"
+
+
+def _net_worth_sheet(ws, accounts, history):
+    ws["A1"], ws["A1"].font = "Net worth", Font(bold=True, size=14)
+    ws["A2"] = f"Latest balances as of {history[-1][0]}. Debts are negative. Cash and Venmo not included."
+    ws["A2"].font = Font(italic=True, color="777777")
+    row = 4
+    for col, text in zip("ABCDE", ("Account", "Bank", "Balance", "Last seen", "Type")):
+        ws[f"{col}{row}"], ws[f"{col}{row}"].font, ws[f"{col}{row}"].fill = text, BOLD, HEAD
+    first = row + 1
+    for kind, org, name, day, cents in accounts:
+        row += 1
+        ws[f"A{row}"], ws[f"B{row}"], ws[f"C{row}"], ws[f"D{row}"], ws[f"E{row}"] = (
+            name, org, cents / 100, day, kind)
+        ws[f"C{row}"].number_format = MONEY
+    row += 1
+    ws[f"A{row}"], ws[f"C{row}"] = "Net worth", f"=SUM(C{first}:C{row - 1})"
+    ws[f"C{row}"].number_format = MONEY
+    for col in "ABCDE":
+        ws[f"{col}{row}"].font = BOLD
+    row += 3
+    ws[f"A{row - 1}"], ws[f"A{row - 1}"].font = "History", BOLD
+    sections = [name for name, _ in networth.SECTIONS if any(h[1][name] for h in history)]
+    head = row
+    for col, text in zip("ABCDEFG", ["Date", *sections, "Net worth"]):
+        ws[f"{col}{head}"], ws[f"{col}{head}"].font, ws[f"{col}{head}"].fill = text, BOLD, HEAD
+    for day, parts, total in history:
+        row += 1
+        ws[f"A{row}"] = day
+        for i, name in enumerate(sections):
+            ws.cell(row=row, column=2 + i, value=parts[name] / 100).number_format = MONEY
+        ws.cell(row=row, column=2 + len(sections), value=total / 100).number_format = MONEY
+    if len(history) > 1:
+        chart = LineChart()
+        chart.title, chart.height, chart.width = "Net worth", 8, 18
+        total_col = 2 + len(sections)
+        chart.add_data(Reference(ws, min_col=total_col, min_row=head, max_row=row), titles_from_data=True)
+        chart.set_categories(Reference(ws, min_col=1, min_row=head + 1, max_row=row))
+        ws.add_chart(chart, "I4")
+    ws.column_dimensions["A"].width = 40
+    for col, width in zip("BCDE", (20, 14, 14, 14)):
+        ws.column_dimensions[col].width = width
+    for col in "FG":
+        ws.column_dimensions[col].width = 14
 
 
 def _transactions_sheet(ws, rows):

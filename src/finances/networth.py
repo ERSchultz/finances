@@ -31,6 +31,32 @@ def _balances(con, as_of: str) -> dict:
         "               WHERE account_id = h.account_id AND day <= ?)", (as_of,))}
 
 
+def history(con) -> list[tuple]:
+    """(day, {section: cents}, total) for every day with a snapshot, oldest first.
+
+    Each day uses every account's latest snapshot up to that day, so an account missed
+    by one sync keeps its last known balance instead of dropping out of the total.
+    """
+    out = []
+    for (day,) in con.execute("SELECT DISTINCT day FROM balance_history ORDER BY day").fetchall():
+        sections = {name: 0 for name, _ in SECTIONS}
+        for _, _, kind, _, cents in _balances(con, day).values():
+            sections[section(kind)] += cents
+        out.append((day, sections, sum(sections.values())))
+    return out
+
+
+def accounts_now(con) -> list[tuple]:
+    """(section, org, name, day, cents) for each account's latest snapshot, in report order."""
+    latest = con.execute("SELECT MAX(day) FROM balance_history").fetchone()[0]
+    if latest is None:
+        return []
+    rows = [(section(kind), org, name, day, cents)
+            for name, org, kind, day, cents in _balances(con, latest).values()]
+    order = [name for name, _ in SECTIONS]
+    return sorted(rows, key=lambda r: (order.index(r[0]), -r[4]))
+
+
 def build(con, days: int = DEFAULT_DAYS) -> str:
     latest_day = con.execute("SELECT MAX(day) FROM balance_history").fetchone()[0]
     if latest_day is None:

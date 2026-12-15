@@ -1,7 +1,7 @@
 """Write exports/transactions.csv and exports/Finances_view.xlsx (read-only views for Excel)."""
 import csv
 
-from . import categorize, config, db
+from . import categorize, config, db, networth
 from .conventions import budget_month, spend_cents, txn_date
 
 FIELDS = ["date", "month", "amount", "account", "description", "category", "parent", "group",
@@ -40,6 +40,7 @@ def run(con=None) -> int:
     rows = records(con)
     from . import workbook
     last_ok = con.execute("SELECT MAX(finished_at) FROM sync_runs WHERE outcome = 'ok'").fetchone()[0]
+    balances = (networth.accounts_now(con), networth.history(con))
     if own:
         con.close()
     config.EXPORT_DIR.mkdir(parents=True, exist_ok=True)
@@ -49,7 +50,7 @@ def run(con=None) -> int:
         for r in rows:
             writer.writerow([r[0].isoformat(), r[1], f"{r[2]:.2f}", *r[3:]])
     try:
-        workbook.write(rows, last_ok)
+        workbook.write(rows, last_ok, balances)
     except PermissionError:  # open in Excel; the next refresh will catch up
         print(f"{workbook.workbook_file()} is open in Excel, so it was not refreshed.")
     return len(rows)
