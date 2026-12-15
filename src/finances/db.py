@@ -88,6 +88,15 @@ MIGRATIONS = [
         cost_basis_cents INTEGER, seen_at INTEGER,
         PRIMARY KEY (account_id, day, symbol, description));
     """,
+    # 11: our own valuation of positions where the bank's values are unreliable. quote_price
+    # is exact decimal text; quote_fetched is the local day we asked; value_cents is shares x price.
+    """
+    ALTER TABLE accounts ADD COLUMN own_prices INTEGER;
+    ALTER TABLE holdings_history ADD COLUMN quote_price TEXT;
+    ALTER TABLE holdings_history ADD COLUMN quote_date TEXT;
+    ALTER TABLE holdings_history ADD COLUMN quote_fetched TEXT;
+    ALTER TABLE holdings_history ADD COLUMN value_cents INTEGER;
+    """,
 ]
 
 
@@ -147,6 +156,10 @@ def snapshot_balance(con: sqlite3.Connection, account_id: str, seen_at: int) -> 
 def snapshot_holdings(con: sqlite3.Connection, account_id: str, holdings: list, seen_at: int) -> None:
     """Replace the account's positions for today (local time); the last sync of the day wins."""
     day = con.execute("SELECT date(?, 'unixepoch', 'localtime')", (seen_at,)).fetchone()[0]
+    # Quotes already fetched today survive a re-sync, so repeat syncs do not spend API calls.
+    kept = {(sym, desc): (price, qdate, fetched) for sym, desc, price, qdate, fetched in con.execute(
+        "SELECT symbol, description, quote_price, quote_date, quote_fetched FROM holdings_history "
+        "WHERE account_id=? AND day=? AND quote_price IS NOT NULL", (account_id, day))}
     con.execute("DELETE FROM holdings_history WHERE account_id=? AND day=?", (account_id, day))
     for h in holdings:
         cost = cents(h["cost_basis"]) if h.get("cost_basis") not in (None, "") else 0
@@ -159,6 +172,14 @@ def snapshot_holdings(con: sqlite3.Connection, account_id: str, holdings: list, 
             (account_id, day, h.get("symbol") or "", h.get("description") or "", h.get("shares"),
              cents(h["market_value"]) if h.get("market_value") not in (None, "") else None,
              cost or None, seen_at))
+        price = kept.get((h.get("symbol") or "", h.get("description") or ""))
+        if price and h.get("shares"):
+            from .quotes import value_cents
+            con.execute(
+                "UPDATE holdings_history SET quote_price=?, quote_date=?, quote_fetched=?, value_cents=? "
+                "WHERE account_id=? AND day=? AND symbol=? AND description=?",
+                (*price, value_cents(h["shares"], price[0]), account_id, day,
+                 h.get("symbol") or "", h.get("description") or ""))
 
 
 def _json(value) -> str | None:

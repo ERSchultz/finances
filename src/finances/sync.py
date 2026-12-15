@@ -2,7 +2,7 @@
 import math
 import time
 
-from . import accounts, backup, categorize, config, db, export, simplefin
+from . import accounts, backup, categorize, config, db, export, quotes, simplefin
 
 CHUNK_DAYS = 45  # the bridge warns (gen.api) above this and may start capping
 # The bridge disables the access token above 24 requests a day. Stay well under.
@@ -79,6 +79,7 @@ def run(con, command: str, windows: list) -> None:
         raise
     log("outcome = ?, finished_at = ?", "bank_error" if failed else "ok", int(time.time()))
     categorize.apply(con)
+    quotes.apply(con)
     export.run(con)
     con.close()
     if command == "sync":

@@ -10,6 +10,7 @@ USAGE = """Usage:
     python simplefin_sync.py discover              # list accounts and balances (1 request)
     python simplefin_sync.py accounts              # show accounts and their settings
     python simplefin_sync.py set-account <#> <kind> [--exclude] [--spending | --no-spending]
+                                                   #   [--own-prices | --bank-prices]: value positions with our own quotes
                                                    # kind: checking savings credit loan investment other
     python simplefin_sync.py sync [days] [--force] # pull last N days (default 90)
     python simplefin_sync.py daily                 # the scheduled job: sync 7 days, alert on trouble
@@ -24,7 +25,7 @@ USAGE = """Usage:
     python simplefin_sync.py export                # write exports/transactions.csv for Excel
     python simplefin_sync.py report [YYYY-MM]      # spending by budget group, vs last month, top merchants
     python simplefin_sync.py networth [days]       # balances by type and change over N days (default 30)
-    python simplefin_sync.py holdings              # positions per investment account and overall allocation
+    python simplefin_sync.py holdings [--refresh]    # positions per investment account and overall allocation
     python simplefin_sync.py review                # write exports/review.csv: what still needs a category
     python simplefin_sync.py review apply          # save the categories you filled in
     python simplefin_sync.py replay                # rebuild rows from archived responses (no API calls)
@@ -90,11 +91,12 @@ def main(argv: list[str] | None = None) -> None:
         accounts.show()
     elif len(argv) >= 3 and argv[0] == "set-account":
         flags = set(argv[3:])
-        unknown = flags - {"--exclude", "--spending", "--no-spending"}
+        unknown = flags - {"--exclude", "--spending", "--no-spending", "--own-prices", "--bank-prices"}
         if unknown:
             raise SystemExit(f"Unknown option(s): {' '.join(sorted(unknown))}")
         spending = True if "--spending" in flags else False if "--no-spending" in flags else None
-        accounts.configure(int(argv[1]), argv[2], "--exclude" not in flags, spending)
+        own = True if "--own-prices" in flags else False if "--bank-prices" in flags else None
+        accounts.configure(int(argv[1]), argv[2], "--exclude" not in flags, spending, own)
     elif argv == ["daily"]:
         raise SystemExit(daily.run())
     elif argv == ["status"]:
@@ -115,8 +117,8 @@ def main(argv: list[str] | None = None) -> None:
         report.run(argv[1] if len(argv) == 2 else None)
     elif argv and argv[0] == "networth" and len(argv) <= 2 and (len(argv) == 1 or argv[1].isdigit()):
         networth.run(int(argv[1]) if len(argv) == 2 else networth.DEFAULT_DAYS)
-    elif argv == ["holdings"]:
-        holdings.run()
+    elif argv in (["holdings"], ["holdings", "--refresh"]):
+        holdings.run(refresh=len(argv) == 2)
     elif argv == ["review"]:
         review.export()
     elif argv == ["review", "apply"]:

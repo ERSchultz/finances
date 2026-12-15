@@ -23,6 +23,8 @@ def _rules_dir() -> Path:
 
 DATA_DIR = Path(os.environ.get("FINANCES_DATA_DIR") or _default_data_dir())
 ACCESS_FILE = DATA_DIR / "simplefin_access_url.txt"
+# Alpha Vantage API key for stock quotes (or set FINANCES_ALPHAVANTAGE_KEY).
+QUOTE_KEY_FILE = DATA_DIR / "alphavantage_key.txt"
 DB_FILE = DATA_DIR / "finance.db"
 # Compressed snapshots only; point this at a synced folder if you want off-machine copies.
 BACKUP_DIR = Path(os.environ.get("FINANCES_BACKUP_DIR") or REPO_DIR / "backups")

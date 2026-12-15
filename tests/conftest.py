@@ -17,6 +17,8 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DATA_DIR", data)
     monkeypatch.setattr(config, "ACCESS_FILE", data / "access.txt")
     monkeypatch.setattr(config, "DB_FILE", data / "finance.db")
+    monkeypatch.setattr(config, "QUOTE_KEY_FILE", data / "quote_key.txt")
+    monkeypatch.delenv("FINANCES_ALPHAVANTAGE_KEY", raising=False)
     monkeypatch.setattr(config, "BACKUP_DIR", tmp_path / "backups")
     monkeypatch.setattr(config, "EXPORT_DIR", tmp_path / "exports")
     # Always the generic rules shipped with the repo, never a developer's private rules/.
