@@ -96,6 +96,7 @@ Run `python simplefin_sync.py` with no arguments for the full list. The common o
 | `daily` | Scheduled job: sync 7 days, raise an alert on trouble |
 | `status` | Last good sync, requests used today, any open alert |
 | `report [YYYY-MM]` | Spending vs. target and last month, top merchants |
+| `networth [days]` | Balances by type (cash, investments, debts) and change over N days |
 | `review` / `review apply` | Fill in missing categories via `exports/review.csv` |
 | `add 12.50 "lunch" [--venmo] [--category Food] [--date 2026-11-14]` | Cash or Venmo purchase; refunds are negative |
 | `move 2026-12 <text>` | Count a transaction in a different budget month |

@@ -3,7 +3,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from . import accounts, archive, backup, categorize, daily, export, manual, move, report, review, simplefin, sync
+from . import accounts, archive, backup, categorize, daily, export, manual, move, networth, report, review, simplefin, sync
 
 USAGE = """Usage:
     python simplefin_sync.py claim <SETUP_TOKEN>   # one time: exchanges setup token for an access URL
@@ -23,6 +23,7 @@ USAGE = """Usage:
                                                    # count a transaction in another budget month
     python simplefin_sync.py export                # write exports/transactions.csv for Excel
     python simplefin_sync.py report [YYYY-MM]      # spending by budget group, vs last month, top merchants
+    python simplefin_sync.py networth [days]       # balances by type and change over N days (default 30)
     python simplefin_sync.py review                # write exports/review.csv: what still needs a category
     python simplefin_sync.py review apply          # save the categories you filled in
     python simplefin_sync.py replay                # rebuild rows from archived responses (no API calls)
@@ -111,6 +112,8 @@ def main(argv: list[str] | None = None) -> None:
         print(f"{export.run()} transactions written to {export.transactions_file()}")
     elif argv and argv[0] == "report" and len(argv) <= 2:
         report.run(argv[1] if len(argv) == 2 else None)
+    elif argv and argv[0] == "networth" and len(argv) <= 2 and (len(argv) == 1 or argv[1].isdigit()):
+        networth.run(int(argv[1]) if len(argv) == 2 else networth.DEFAULT_DAYS)
     elif argv == ["review"]:
         review.export()
     elif argv == ["review", "apply"]:
