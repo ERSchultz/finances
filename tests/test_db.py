@@ -53,3 +53,42 @@ def test_v1_org_name():
     con = db.connect()
     db.store(con, {"accounts": [{"id": "A", "balance": "1.00", "org": {"name": "Old Bank"}}]})
     assert con.execute("SELECT org FROM accounts").fetchone() == ("Old Bank",)
+
+
+def test_balance_history_one_row_per_account_per_day_last_sync_wins():
+    con = db.connect()
+    day1, day2 = 1760000000, 1760000000 + 2 * 86400
+    db.store(con, FIXTURE, seen_at=day1)
+    changed = json.loads(json.dumps(FIXTURE))
+    changed["accounts"][0]["balance"] = "110.00"
+    db.store(con, changed, seen_at=day1 + 60)   # same day: replaces
+    db.store(con, changed, seen_at=day2)        # later day: new row
+    assert con.execute("SELECT COUNT(*) FROM balance_history").fetchone()[0] == 4
+    assert con.execute("SELECT COUNT(*) FROM balance_history WHERE account_id='ACT-1'"
+                       ).fetchone()[0] == 2
+    assert con.execute("SELECT balance_cents, available_balance_cents FROM balance_history "
+                       "WHERE account_id='ACT-1' ORDER BY day LIMIT 1").fetchone() == (11000, 7523)
+
+
+def test_balance_history_covers_excluded_accounts_and_skips_manual():
+    con = db.connect()
+    con.execute("INSERT INTO accounts (id, name, include) VALUES ('ACT-1', 'Roth', 0)")
+    con.execute("INSERT INTO accounts (id, name, source) VALUES ('manual-cash', 'Cash', 'manual')")
+    db.store(con, FIXTURE, seen_at=100)
+    ids = {r[0] for r in con.execute("SELECT account_id FROM balance_history")}
+    assert ids == {"ACT-1", "ACT-2"}
+    assert con.execute("SELECT COUNT(*) FROM transactions").fetchone()[0] == 0
+
+
+def test_migration_backfills_balance_history():
+    old = sqlite3.connect(config.DB_FILE)
+    for script in db.MIGRATIONS[:8]:
+        old.executescript(script)
+    old.execute("PRAGMA user_version = 8")
+    old.execute("INSERT INTO accounts (id, balance_cents, last_seen) VALUES ('a', 500, 1760000000)")
+    old.execute("INSERT INTO accounts (id) VALUES ('manual')")
+    old.commit()
+    old.close()
+    con = db.connect()
+    assert con.execute("SELECT account_id, balance_cents FROM balance_history").fetchall() \
+        == [("a", 500)]

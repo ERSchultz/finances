@@ -66,6 +66,19 @@ MIGRATIONS = [
     """
     ALTER TABLE transactions ADD COLUMN budget_month TEXT;
     """,
+    # 9: one balance per account per local day, for net worth over time. The first
+    # row is backfilled from the latest balances already stored.
+    """
+    CREATE TABLE balance_history (
+        account_id TEXT NOT NULL, day TEXT NOT NULL, balance_cents INTEGER NOT NULL,
+        available_balance_cents INTEGER, balance_date INTEGER, seen_at INTEGER,
+        PRIMARY KEY (account_id, day));
+    INSERT INTO balance_history
+        SELECT id, date(COALESCE(last_seen, balance_date), 'unixepoch', 'localtime'),
+               balance_cents, available_balance_cents, balance_date, last_seen
+        FROM accounts WHERE balance_cents IS NOT NULL
+                        AND COALESCE(last_seen, balance_date) IS NOT NULL;
+    """,
 ]
 
 
@@ -109,6 +122,19 @@ def upsert(con: sqlite3.Connection, table: str, keys: tuple, row: dict, seen_at:
     return is_new
 
 
+def snapshot_balance(con: sqlite3.Connection, account_id: str, seen_at: int) -> None:
+    """Record the account's stored balance for today (local time); the last sync of the day wins."""
+    con.execute(
+        "INSERT INTO balance_history (account_id, day, balance_cents, available_balance_cents,"
+        " balance_date, seen_at) "
+        "SELECT id, date(?, 'unixepoch', 'localtime'), balance_cents, available_balance_cents,"
+        " balance_date, ? FROM accounts WHERE id=? AND balance_cents IS NOT NULL "
+        "ON CONFLICT(account_id, day) DO UPDATE SET balance_cents=excluded.balance_cents, "
+        "available_balance_cents=excluded.available_balance_cents, "
+        "balance_date=excluded.balance_date, seen_at=excluded.seen_at",
+        (seen_at, seen_at, account_id))
+
+
 def _json(value) -> str | None:
     return None if value is None else json.dumps(value, sort_keys=True)
 
@@ -133,6 +159,7 @@ def store(con: sqlite3.Connection, data: dict, seen_at: int | None = None) -> di
             "currency": acct.get("currency"), "balance_cents": cents(acct["balance"]),
             "balance_date": acct.get("balance-date")}, seen_at)
         counts["accounts"] += 1
+        snapshot_balance(con, acct["id"], seen_at)
         if con.execute("SELECT include FROM accounts WHERE id=?", (acct["id"],)).fetchone()[0] == 0:
             continue  # user excluded this account
         for t in acct.get("transactions", []):
