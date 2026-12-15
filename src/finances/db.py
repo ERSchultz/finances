@@ -79,6 +79,15 @@ MIGRATIONS = [
         FROM accounts WHERE balance_cents IS NOT NULL
                         AND COALESCE(last_seen, balance_date) IS NOT NULL;
     """,
+    # 10: positions held in investment accounts, one snapshot per account per local day.
+    # shares is exact decimal text; cost basis is NULL when the bank does not supply it.
+    """
+    CREATE TABLE holdings_history (
+        account_id TEXT NOT NULL, day TEXT NOT NULL, symbol TEXT NOT NULL DEFAULT '',
+        description TEXT NOT NULL DEFAULT '', shares TEXT, market_value_cents INTEGER,
+        cost_basis_cents INTEGER, seen_at INTEGER,
+        PRIMARY KEY (account_id, day, symbol, description));
+    """,
 ]
 
 
@@ -135,6 +144,23 @@ def snapshot_balance(con: sqlite3.Connection, account_id: str, seen_at: int) -> 
         (seen_at, seen_at, account_id))
 
 
+def snapshot_holdings(con: sqlite3.Connection, account_id: str, holdings: list, seen_at: int) -> None:
+    """Replace the account's positions for today (local time); the last sync of the day wins."""
+    day = con.execute("SELECT date(?, 'unixepoch', 'localtime')", (seen_at,)).fetchone()[0]
+    con.execute("DELETE FROM holdings_history WHERE account_id=? AND day=?", (account_id, day))
+    for h in holdings:
+        cost = cents(h["cost_basis"]) if h.get("cost_basis") not in (None, "") else 0
+        con.execute(
+            "INSERT INTO holdings_history (account_id, day, symbol, description, shares, "
+            "market_value_cents, cost_basis_cents, seen_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(account_id, day, symbol, description) DO UPDATE SET "
+            "shares=excluded.shares, market_value_cents=excluded.market_value_cents, "
+            "cost_basis_cents=excluded.cost_basis_cents, seen_at=excluded.seen_at",
+            (account_id, day, h.get("symbol") or "", h.get("description") or "", h.get("shares"),
+             cents(h["market_value"]) if h.get("market_value") not in (None, "") else None,
+             cost or None, seen_at))
+
+
 def _json(value) -> str | None:
     return None if value is None else json.dumps(value, sort_keys=True)
 
@@ -160,6 +186,8 @@ def store(con: sqlite3.Connection, data: dict, seen_at: int | None = None) -> di
             "balance_date": acct.get("balance-date")}, seen_at)
         counts["accounts"] += 1
         snapshot_balance(con, acct["id"], seen_at)
+        if acct.get("holdings") is not None:  # absent means unknown; an empty list means none held
+            snapshot_holdings(con, acct["id"], acct["holdings"], seen_at)
         if con.execute("SELECT include FROM accounts WHERE id=?", (acct["id"],)).fetchone()[0] == 0:
             continue  # user excluded this account
         for t in acct.get("transactions", []):

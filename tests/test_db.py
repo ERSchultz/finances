@@ -92,3 +92,35 @@ def test_migration_backfills_balance_history():
     con = db.connect()
     assert con.execute("SELECT account_id, balance_cents FROM balance_history").fetchall() \
         == [("a", 500)]
+
+
+def _with_holdings(items):
+    data = json.loads(json.dumps(FIXTURE))
+    data["accounts"][0]["holdings"] = items
+    return data
+
+
+POSITIONS = [
+    {"id": "H1", "symbol": "VTI", "description": "Total Market", "shares": "1.500",
+     "market_value": "300.25", "cost_basis": "0.00"},
+    {"id": "H2", "symbol": "", "description": "Cash fund", "shares": "50", "market_value": "50.00"},
+]
+
+
+def test_holdings_snapshot_replaces_same_day_and_keeps_history():
+    con = db.connect()
+    db.store(con, _with_holdings(POSITIONS), seen_at=1760000000)
+    db.store(con, _with_holdings(POSITIONS[:1]), seen_at=1760000060)    # same day: sold the fund
+    db.store(con, _with_holdings(POSITIONS), seen_at=1760000000 + 2 * 86400)
+    assert con.execute("SELECT COUNT(*) FROM holdings_history").fetchone()[0] == 3
+    assert con.execute("SELECT shares, market_value_cents, cost_basis_cents FROM holdings_history "
+                       "WHERE symbol='VTI' ORDER BY day LIMIT 1").fetchone() == ("1.500", 30025, None)
+
+
+def test_missing_holdings_key_leaves_snapshot_alone_and_empty_list_clears_today():
+    con = db.connect()
+    db.store(con, _with_holdings(POSITIONS), seen_at=1760000000)
+    db.store(con, FIXTURE, seen_at=1760000060)                          # no holdings key
+    assert con.execute("SELECT COUNT(*) FROM holdings_history").fetchone()[0] == 2
+    db.store(con, _with_holdings([]), seen_at=1760000120)               # key present, nothing held
+    assert con.execute("SELECT COUNT(*) FROM holdings_history").fetchone()[0] == 0
